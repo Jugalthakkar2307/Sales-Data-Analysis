@@ -1,0 +1,11 @@
+OrderID,Date,Product,Category,Price,Quantity,City,Revenue,Month
+1001,2025-01-05,Laptop,Electronics,40000,2,Ahmedabad,80000,2025-01
+1002,2025-01-08,Mouse,Accessories,500,5,Surat,2500,2025-01
+1003,2025-01-12,Keyboard,Accessories,1500,3,Vadodara,4500,2025-01
+1004,2025-02-03,Mobile,Electronics,20000,3,Ahmedabad,60000,2025-02
+1005,2025-02-10,Laptop,Electronics,40000,1,Rajkot,40000,2025-02
+1006,2025-02-15,Mouse,Accessories,500,10,Surat,5000,2025-02
+1007,2025-03-02,Monitor,Electronics,12000,2,Ahmedabad,24000,2025-03
+1008,2025-03-11,Keyboard,Accessories,1500,4,Vadodara,6000,2025-03
+1009,2025-03-20,Mobile,Electronics,20000,2,Surat,40000,2025-03
+1010,2025-04-05,Laptop,Electronics,40000,3,Ahmedabad,120000,2025-04
