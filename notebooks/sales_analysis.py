@@ -21,9 +21,34 @@ print("\n========== SALES DATA ANALYSIS ==========")
 print("\nFirst 5 Records:")
 print(df.head())
 
-# Data cleaning
+
+# Data quality checks
+
+print("\n========== DATA QUALITY CHECK ==========")
+
+# Check missing values
+print("\nMissing Values:")
+print(df.isnull().sum())
+
+# Count duplicate records
+duplicate_count = df.duplicated().sum()
+print("\nDuplicate Records:", duplicate_count)
+
+# Store original number of rows
+original_rows = len(df)
+
+# Remove duplicate records
 df = df.drop_duplicates()
+
+# Remove records with missing values
 df = df.dropna()
+
+# Display cleaning results
+print("\n========== CLEANING SUMMARY ==========")
+print("Original Rows:", original_rows)
+print("Remaining Rows:", len(df))
+print("Rows Removed:", original_rows - len(df))
+
 
 df["Date"] = pd.to_datetime(df["Date"])
 df["Revenue"] = df["Price"] * df["Quantity"]
@@ -67,7 +92,7 @@ print(monthly_sales)
 
 # Save analysis results
 df.to_csv(OUTPUT_DIR / "cleaned_sales_data.csv", index=False)
-product_sales.to_csv(OUTPUT_DIR / "product_sales.csv")
+
 category_sales.to_csv(OUTPUT_DIR / "category_sales.csv")
 city_sales.to_csv(OUTPUT_DIR / "city_sales.csv")
 monthly_sales.to_csv(OUTPUT_DIR / "monthly_sales.csv")
@@ -126,11 +151,73 @@ plt.tight_layout()
 plt.savefig(CHART_DIR / "category_distribution.png")
 plt.close()
 
+
 # Business insights
 print("\n========== BUSINESS INSIGHTS ==========")
-print("Best-selling Product:", product_sales["Total_Quantity"].idxmax())
-print("Highest Revenue Category:", category_sales.idxmax())
-print("Highest Revenue City:", city_sales.idxmax())
-print("Highest Revenue Month:", monthly_sales.idxmax())
+
+# 1. Best-selling product by quantity
+best_selling_product = product_sales["Total_Quantity"].idxmax()
+
+print("\nBest-selling Product:", best_selling_product)
+
+# 2. Product revenue contribution
+product_sales["Revenue_Share_%"] = (
+    product_sales["Total_Revenue"] / total_revenue * 100
+).round(2)
+
+product_sales["Quantity_Share_%"] = (
+    product_sales["Total_Quantity"] / total_quantity * 100
+).round(2)
+# Save updated product sales report
+product_sales.to_csv(OUTPUT_DIR / "product_sales.csv")
+
+print("\nProduct Revenue Contribution:")
+print(product_sales)
+
+# 3. Mouse analysis
+mouse_quantity = product_sales.loc["Mouse", "Total_Quantity"]
+mouse_revenue = product_sales.loc["Mouse", "Total_Revenue"]
+
+print("\nMouse Analysis:")
+print("Units Sold:", mouse_quantity)
+print("Quantity Share:", round(mouse_quantity / total_quantity * 100, 2), "%")
+print("Revenue:", mouse_revenue)
+print("Revenue Share:", round(mouse_revenue / total_revenue * 100, 2), "%")
+
+# 4. Laptop analysis
+laptop_revenue = product_sales.loc["Laptop", "Total_Revenue"]
+
+print("\nLaptop Revenue Share:",
+      round(laptop_revenue / total_revenue * 100, 2), "%")
+
+# 5. Category revenue contribution
+print("\nCategory Revenue Contribution:")
+
+for category, revenue in category_sales.items():
+    percentage = (revenue / total_revenue) * 100
+    print(category, ":", round(percentage, 2), "%")
+
+# 6. City analysis
+print("\nHighest Revenue City:", city_sales.idxmax())
+
+# 7. Monthly analysis
+best_month = monthly_sales.idxmax()
+
+print("\nHighest Revenue Month:", best_month)
+print("Revenue:", monthly_sales.max())
+
+# Check number of orders in April
+april_orders = df.loc[
+    df["Month"] == "2025-04", "OrderID"
+].nunique()
+
+print("\nApril 2025 Orders:", april_orders)
+
+if april_orders == 1:
+    print("Note: April revenue came from one order.")
+    print("More data is needed to identify a consistent sales trend.")
+
+print("\nAnalysis completed successfully!")
+
 
 print("\nAll reports and charts saved successfully!")

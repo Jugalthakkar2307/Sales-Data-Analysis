@@ -1,6 +1,6 @@
-Product,Total_Quantity,Total_Revenue
-Mouse,15,7500
-Keyboard,7,10500
-Laptop,6,240000
-Mobile,5,100000
-Monitor,2,24000
+Product,Total_Quantity,Total_Revenue,Revenue_Share_%,Quantity_Share_%
+Mouse,15,7500,1.96,42.86
+Keyboard,7,10500,2.75,20.0
+Laptop,6,240000,62.83,17.14
+Mobile,5,100000,26.18,14.29
+Monitor,2,24000,6.28,5.71
